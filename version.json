@@ -1,0 +1,11 @@
+{
+  "version": "2.0.0",
+  "pubDate": "2026-12-26",
+  "notes": "首个正式版：全新扁平界面、真分屏、真全屏贴顶退出、内置更新与软件内下载、六种界面语言、无痕窗口。",
+  "windows": {
+    "name": "GWQ-Browser-2.0.0-win.zip",
+    "url": "https://github.com/GWQdm/gwq-browser/releases/latest/download/GWQ-Browser-2.0.0-win.zip",
+    "size": 103868804
+  },
+  "android": null
+}
