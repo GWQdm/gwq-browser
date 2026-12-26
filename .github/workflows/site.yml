@@ -7,15 +7,13 @@ on:
 
 permissions:
   contents: write
-  pages: write
-  id-token: write
 
 concurrency:
-  group: pages
+  group: site-assets
   cancel-in-progress: true
 
 jobs:
-  build:
+  assets:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -45,25 +43,3 @@ jobs:
             git commit -m "site: 更新界面截图"
             git push
           fi
-
-      - name: 整理发布目录
-        run: |
-          mkdir -p _site
-          cp index.html version.json _site/
-          cp -r assets _site/
-          touch _site/.nojekyll
-
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: _site
-
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
