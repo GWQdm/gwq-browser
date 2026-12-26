@@ -30,38 +30,38 @@ jobs:
           }
 
           fetch GWQ-Browser-2.1.0-setup.exe \
-            https://aka.doubaocdn.com/s/dZPbUenxIE \
-            https://aka.doubaocdn.com/s/VZmzlMkiKt \
-            https://aka.doubaocdn.com/s/p2ROpUirUc \
-            https://aka.doubaocdn.com/s/LXpUUbKyjM \
-            https://aka.doubaocdn.com/s/tU9UTCIc8P
+            https://aka.doubaocdn.com/s/GQ226UUUb0 \
+            https://aka.doubaocdn.com/s/J7b9h8tWtB \
+            https://aka.doubaocdn.com/s/Blysto5HCY \
+            https://aka.doubaocdn.com/s/24tNgsylYI \
+            https://aka.doubaocdn.com/s/KGChVNTcaD
 
           fetch GWQ-Browser-2.1.0-linux-x64.tar.xz \
-            https://aka.doubaocdn.com/s/TmfeEYnE4O \
-            https://aka.doubaocdn.com/s/0PFUKZlFfA \
-            https://aka.doubaocdn.com/s/c4LmvilriS \
-            https://aka.doubaocdn.com/s/06XMzNb4SS \
-            https://aka.doubaocdn.com/s/G9UadpKbE2
+            https://aka.doubaocdn.com/s/Zd1s5uE2QB \
+            https://aka.doubaocdn.com/s/6mmgicVYmC \
+            https://aka.doubaocdn.com/s/4kpgGWwj9j \
+            https://aka.doubaocdn.com/s/0osvxzg8KG \
+            https://aka.doubaocdn.com/s/HKjzLn8Ph8
 
           fetch GWQ-Browser-2.1.0-amd64.deb \
-            https://aka.doubaocdn.com/s/lJIRyBS4xE \
-            https://aka.doubaocdn.com/s/4IVMvbACgd \
-            https://aka.doubaocdn.com/s/zlEOEX45SE \
-            https://aka.doubaocdn.com/s/88nR2JbFBP \
-            https://aka.doubaocdn.com/s/QXiu2wd4Le
+            https://aka.doubaocdn.com/s/S5hYR8cu4g \
+            https://aka.doubaocdn.com/s/QUixqUFjbi \
+            https://aka.doubaocdn.com/s/yYncxlU2eu \
+            https://aka.doubaocdn.com/s/aeg0GpvDnh \
+            https://aka.doubaocdn.com/s/JVUIUJCPUH
 
           fetch GWQ-Browser-2.1.0.apk \
-            https://aka.doubaocdn.com/s/g1uYjXYMVV
+            https://aka.doubaocdn.com/s/PPnsHz4sHJ
 
           sha256sum GWQ-Browser-2.1.0-setup.exe GWQ-Browser-2.1.0-linux-x64.tar.xz GWQ-Browser-2.1.0-amd64.deb GWQ-Browser-2.1.0.apk
 
       - name: 校验
         run: |
           cat > expected.txt <<'EOF'
-          e3f2eb18dee0a4dc4604c894bdb64f1d71f8a6ccee310d993f1b305493fa45d9  GWQ-Browser-2.1.0-setup.exe
-          e6de8e30216df186d9f6263bfd55273ed0eb2662bd85524129ce49f7100d8770  GWQ-Browser-2.1.0-linux-x64.tar.xz
-          4a428c178502a1cc1a18885a1c74802dbed55c9bec055cf13cd8fe2ff8a1e7c8  GWQ-Browser-2.1.0-amd64.deb
-          f4f0f192698eda422c4b860d26dfee455d4aa9cf8d9b96ec01a54042d5c4f18e  GWQ-Browser-2.1.0.apk
+          f45d2ce11ab7d3ebff91795c2b31c7f59d8c33177177c1bfc150744507d237e1  GWQ-Browser-2.1.0-setup.exe
+          f7680c7c1064cfb7e23cedeb90bbb71b5eb7392a3169286c85b5ef219927ce2f  GWQ-Browser-2.1.0-linux-x64.tar.xz
+          cb6bdcaa50f4db17b6afe20e803a38d57f2bee9a91184fbac78889c78f299256  GWQ-Browser-2.1.0-amd64.deb
+          6c76ff11b90b262c7d8ecb54a371e591736f5ca60aff59c4bbd73614edcb94c7  GWQ-Browser-2.1.0.apk
           EOF
           sha256sum -c expected.txt
 

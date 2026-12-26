@@ -1,29 +1,29 @@
 {
   "version": "2.1.0",
   "pubDate": "2026-12-26",
-  "notes": "2.1.0：新增站点图标自动识别；Windows 改为安装程序分发；新增 Linux deb / tar.xz；新增 Android 端；检查更新三端可用，软件内高速下载；全屏退出按钮触发区收窄到屏幕顶端。",
+  "notes": "2.1.0：新增站点图标自动识别；Windows 改为安装程序分发；新增 Linux deb / tar.xz；新增 Android 端；检查更新三端可用，支持多镜像回退，软件内高速下载；全屏退出按钮触发区收窄到屏幕顶端。",
   "windows": {
     "url": "https://github.com/GWQdm/gwq-browser/releases/latest/download/GWQ-Browser-2.1.0-setup.exe",
     "name": "GWQ-Browser-2.1.0-setup.exe",
-    "size": 72057389,
-    "sha256": "e3f2eb18dee0a4dc4604c894bdb64f1d71f8a6ccee310d993f1b305493fa45d9"
+    "size": 72054290,
+    "sha256": "f45d2ce11ab7d3ebff91795c2b31c7f59d8c33177177c1bfc150744507d237e1"
   },
   "linux": {
     "url": "https://github.com/GWQdm/gwq-browser/releases/latest/download/GWQ-Browser-2.1.0-linux-x64.tar.xz",
     "name": "GWQ-Browser-2.1.0-linux-x64.tar.xz",
-    "size": 76258320,
-    "sha256": "e6de8e30216df186d9f6263bfd55273ed0eb2662bd85524129ce49f7100d8770"
+    "size": 76233084,
+    "sha256": "f7680c7c1064cfb7e23cedeb90bbb71b5eb7392a3169286c85b5ef219927ce2f"
   },
   "linuxDeb": {
     "url": "https://github.com/GWQdm/gwq-browser/releases/latest/download/GWQ-Browser-2.1.0-amd64.deb",
     "name": "GWQ-Browser-2.1.0-amd64.deb",
-    "size": 76260684,
-    "sha256": "4a428c178502a1cc1a18885a1c74802dbed55c9bec055cf13cd8fe2ff8a1e7c8"
+    "size": 76205384,
+    "sha256": "cb6bdcaa50f4db17b6afe20e803a38d57f2bee9a91184fbac78889c78f299256"
   },
   "android": {
     "url": "https://github.com/GWQdm/gwq-browser/releases/latest/download/GWQ-Browser-2.1.0.apk",
     "name": "GWQ-Browser-2.1.0.apk",
     "size": 53715,
-    "sha256": "f4f0f192698eda422c4b860d26dfee455d4aa9cf8d9b96ec01a54042d5c4f18e"
+    "sha256": "6c76ff11b90b262c7d8ecb54a371e591736f5ca60aff59c4bbd73614edcb94c7"
   }
 }

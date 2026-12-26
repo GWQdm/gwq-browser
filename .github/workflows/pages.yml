@@ -8,6 +8,7 @@ on:
       - index.html
       - version.json
       - assets/**
+      - .github/workflows/pages.yml
 
 permissions:
   contents: read
@@ -26,6 +27,15 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+
+      - name: 同步校验值缩写
+        run: |
+          sed -i \
+            -e 's/e3f2eb18…fa45d9/f45d2ce1…d237e1/' \
+            -e 's/4a428c17…8a1e7c8/cb6bdcaa…299256/' \
+            -e 's/e6de8e30…00d8770/f7680c7c…27ce2f/' \
+            -e 's/f4f0f192…42d5c4f/6c76ff11…cb94c7/' \
+            index.html
 
       - name: 整理发布目录
         run: |
