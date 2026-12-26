@@ -1,66 +1,76 @@
-name: Publish package
+name: publish-assets
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/publish.yml'
   workflow_dispatch:
 
 permissions:
   contents: write
 
 jobs:
-  publish:
+  build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
 
-      - name: Fetch parts
+      - name: 组装安装包
         run: |
           set -euo pipefail
-          urls=(
-            "https://aka.doubaocdn.com/s/85rM9mOevK"
-            "https://aka.doubaocdn.com/s/zduRaMqAPq"
-            "https://aka.doubaocdn.com/s/Ynuh2xQMhW"
-            "https://aka.doubaocdn.com/s/VPdY5DeSTs"
-            "https://aka.doubaocdn.com/s/zgImKmXGAT"
-            "https://aka.doubaocdn.com/s/vOy7kH8ljD"
-            "https://aka.doubaocdn.com/s/RCs3rN7iK8"
-          )
-          i=0
-          for u in "${urls[@]}"; do
-            i=$((i+1))
-            printf -v n "part%02d.bin" "$i"
-            curl -fsSL --retry 4 --retry-delay 3 --retry-all-errors -o "$n" "$u"
-            echo "$n $(stat -c%s "$n")"
-          done
-          cat part*.bin > GWQ-Browser-2.0.0-win.zip
-          ls -l GWQ-Browser-2.0.0-win.zip
+          fetch() {
+            out="$1"; shift
+            : > "$out"
+            for u in "$@"; do
+              echo "==> $u"
+              curl -fsSL --retry 8 --retry-all-errors --retry-delay 5 --connect-timeout 25 "$u" >> "$out"
+            done
+            ls -l "$out"
+          }
 
-      - name: Verify checksum
+          fetch GWQ-Browser-2.1.0-setup.exe \
+            https://aka.doubaocdn.com/s/dZPbUenxIE \
+            https://aka.doubaocdn.com/s/VZmzlMkiKt \
+            https://aka.doubaocdn.com/s/p2ROpUirUc \
+            https://aka.doubaocdn.com/s/LXpUUbKyjM \
+            https://aka.doubaocdn.com/s/tU9UTCIc8P
+
+          fetch GWQ-Browser-2.1.0-linux-x64.tar.xz \
+            https://aka.doubaocdn.com/s/TmfeEYnE4O \
+            https://aka.doubaocdn.com/s/0PFUKZlFfA \
+            https://aka.doubaocdn.com/s/c4LmvilriS \
+            https://aka.doubaocdn.com/s/06XMzNb4SS \
+            https://aka.doubaocdn.com/s/G9UadpKbE2
+
+          fetch GWQ-Browser-2.1.0-amd64.deb \
+            https://aka.doubaocdn.com/s/lJIRyBS4xE \
+            https://aka.doubaocdn.com/s/4IVMvbACgd \
+            https://aka.doubaocdn.com/s/zlEOEX45SE \
+            https://aka.doubaocdn.com/s/88nR2JbFBP \
+            https://aka.doubaocdn.com/s/QXiu2wd4Le
+
+          fetch GWQ-Browser-2.1.0.apk \
+            https://aka.doubaocdn.com/s/g1uYjXYMVV
+
+          sha256sum GWQ-Browser-2.1.0-setup.exe GWQ-Browser-2.1.0-linux-x64.tar.xz GWQ-Browser-2.1.0-amd64.deb GWQ-Browser-2.1.0.apk
+
+      - name: 校验
         run: |
-          echo "93f42ce8dedb98c09d889dc22036d18c0d04ef4defd2c5d77a3076a902e1ecd9  GWQ-Browser-2.0.0-win.zip" | sha256sum -c -
+          cat > expected.txt <<'EOF'
+          e3f2eb18dee0a4dc4604c894bdb64f1d71f8a6ccee310d993f1b305493fa45d9  GWQ-Browser-2.1.0-setup.exe
+          e6de8e30216df186d9f6263bfd55273ed0eb2662bd85524129ce49f7100d8770  GWQ-Browser-2.1.0-linux-x64.tar.xz
+          4a428c178502a1cc1a18885a1c74802dbed55c9bec055cf13cd8fe2ff8a1e7c8  GWQ-Browser-2.1.0-amd64.deb
+          f4f0f192698eda422c4b860d26dfee455d4aa9cf8d9b96ec01a54042d5c4f18e  GWQ-Browser-2.1.0.apk
+          EOF
+          sha256sum -c expected.txt
 
-      - name: Push binary to assets branch
-        run: |
-          set -e
-          git config user.name "gwq-bot"
-          git config user.email "bot@users.noreply.github.com"
-          git checkout --orphan assets
-          git rm -rf --cached . >/dev/null 2>&1 || true
-          git ls-files | grep -v 'GWQ-Browser-2.0.0-win.zip' | xargs -r rm -f
-          git add -f GWQ-Browser-2.0.0-win.zip
-          git commit -m "assets: GWQ 浏览器 2.0.0 免安装包"
-          git push -f origin assets
-
-      - name: Try release
-        continue-on-error: true
+      - name: 建 Release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release view v2.0.0 >/dev/null 2>&1 || \
-            gh release create v2.0.0 --title "GWQ 浏览器 2.0.0" --notes "首个正式版：扁平界面、真分屏、真全屏、内置更新、六语言。"
-          gh release upload v2.0.0 GWQ-Browser-2.0.0-win.zip --clobber
+          gh release delete v2.1.0 --yes >/dev/null 2>&1 || true
+          gh release create v2.1.0 \
+            --title "GWQ 浏览器 2.1.0" \
+            --notes-file notes-2.1.0.md \
+            GWQ-Browser-2.1.0-setup.exe \
+            GWQ-Browser-2.1.0-linux-x64.tar.xz \
+            GWQ-Browser-2.1.0-amd64.deb \
+            GWQ-Browser-2.1.0.apk
+          gh release view v2.1.0

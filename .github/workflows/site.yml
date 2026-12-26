@@ -1,0 +1,69 @@
+name: site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 取回界面截图
+        run: |
+          set -euo pipefail
+          mkdir -p assets
+          dl() { curl -fsSL --retry 6 --retry-all-errors --retry-delay 4 --connect-timeout 25 -o "assets/$2" "$1"; }
+          dl https://aka.doubaocdn.com/s/PE8HaLalVE shot-newtab.png
+          dl https://aka.doubaocdn.com/s/s9abcD2yDu shot-menu.png
+          dl https://aka.doubaocdn.com/s/aPCXUbyQA4 shot-settings.png
+          dl https://aka.doubaocdn.com/s/etyJrgGu4H shot-dark.png
+          dl https://aka.doubaocdn.com/s/5XV7nuTdQ3 shot-split.png
+          dl https://aka.doubaocdn.com/s/c3TRgYRtrH shot-web.png
+          dl https://aka.doubaocdn.com/s/XU6VsF4rVW icon.png
+          ls -l assets
+
+      - name: 截图入库
+        run: |
+          git config user.name "gwq-site"
+          git config user.email "site@users.noreply.github.com"
+          git add assets
+          if git diff --cached --quiet; then
+            echo "截图无变化"
+          else
+            git commit -m "site: 更新界面截图"
+            git push
+          fi
+
+      - name: 整理发布目录
+        run: |
+          mkdir -p _site
+          cp index.html version.json _site/
+          cp -r assets _site/
+          touch _site/.nojekyll
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
