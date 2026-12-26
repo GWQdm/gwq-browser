@@ -5,7 +5,8 @@
   "windows": {
     "name": "GWQ-Browser-2.0.0-win.zip",
     "url": "https://github.com/GWQdm/gwq-browser/releases/latest/download/GWQ-Browser-2.0.0-win.zip",
-    "size": 103868804
+    "size": 103868816,
+    "sha256": "93f42ce8dedb98c09d889dc22036d18c0d04ef4defd2c5d77a3076a902e1ecd9"
   },
   "android": null
 }
