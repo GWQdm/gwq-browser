@@ -20,6 +20,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: 刷新 jsDelivr 缓存
+        run: |
+          curl -fsS --retry 3 --max-time 60 "https://purge.jsdelivr.net/gh/GWQdm/gwq-browser@main/version.json" || true
+
       - name: 组装安装包
         run: |
           set -euo pipefail
