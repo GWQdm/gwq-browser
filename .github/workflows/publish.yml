@@ -14,23 +14,27 @@ jobs:
   publish:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
       - name: Fetch parts
         run: |
           set -euo pipefail
           urls=(
-            "https://aka.doubaocdn.com/s/Fxi9t4zFs3"
-            "https://aka.doubaocdn.com/s/kyoH7ZGert"
-            "https://aka.doubaocdn.com/s/VeCcayXpu6"
-            "https://aka.doubaocdn.com/s/6gjykAls6D"
-            "https://aka.doubaocdn.com/s/b7f6aTBIME"
-            "https://aka.doubaocdn.com/s/RYCVQBUiyV"
-            "https://aka.doubaocdn.com/s/KPiymX8s51"
+            "https://aka.doubaocdn.com/s/85rM9mOevK"
+            "https://aka.doubaocdn.com/s/zduRaMqAPq"
+            "https://aka.doubaocdn.com/s/Ynuh2xQMhW"
+            "https://aka.doubaocdn.com/s/VPdY5DeSTs"
+            "https://aka.doubaocdn.com/s/zgImKmXGAT"
+            "https://aka.doubaocdn.com/s/vOy7kH8ljD"
+            "https://aka.doubaocdn.com/s/RCs3rN7iK8"
           )
           i=0
           for u in "${urls[@]}"; do
             i=$((i+1))
             printf -v n "part%02d.bin" "$i"
-            curl -fsSL --retry 3 --retry-delay 2 -o "$n" "$u"
+            curl -fsSL --retry 4 --retry-delay 3 --retry-all-errors -o "$n" "$u"
             echo "$n $(stat -c%s "$n")"
           done
           cat part*.bin > GWQ-Browser-2.0.0-win.zip
@@ -38,9 +42,22 @@ jobs:
 
       - name: Verify checksum
         run: |
-          echo "2e4a6c214ba996debed1bbe791d8f9b054b34abf23ce5534dcd1b927f64d1d20  GWQ-Browser-2.0.0-win.zip" | sha256sum -c -
+          echo "93f42ce8dedb98c09d889dc22036d18c0d04ef4defd2c5d77a3076a902e1ecd9  GWQ-Browser-2.0.0-win.zip" | sha256sum -c -
 
-      - name: Create release
+      - name: Push binary to assets branch
+        run: |
+          set -e
+          git config user.name "gwq-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git checkout --orphan assets
+          git rm -rf --cached . >/dev/null 2>&1 || true
+          git ls-files | grep -v 'GWQ-Browser-2.0.0-win.zip' | xargs -r rm -f
+          git add -f GWQ-Browser-2.0.0-win.zip
+          git commit -m "assets: GWQ 浏览器 2.0.0 免安装包"
+          git push -f origin assets
+
+      - name: Try release
+        continue-on-error: true
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
