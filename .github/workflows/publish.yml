@@ -10,6 +10,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: publish-assets
+  cancel-in-progress: true
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -19,40 +23,47 @@ jobs:
       - name: 组装安装包
         run: |
           set -euo pipefail
-          fetch() {
+          get() {
+            curl -fsSL --retry 6 --retry-all-errors --retry-delay 3 \
+              --connect-timeout 15 --max-time 420 \
+              --speed-time 30 --speed-limit 8192 "$1" >> "$2"
+          }
+          build() {
             out="$1"; shift
             : > "$out"
             for u in "$@"; do
-              echo "==> $u"
-              curl -fsSL --retry 8 --retry-all-errors --retry-delay 5 --connect-timeout 25 "$u" >> "$out"
+              echo "==> $out <- $u"
+              get "$u" "$out"
             done
-            ls -l "$out"
+            echo "OK $out $(stat -c%s "$out") bytes"
           }
 
-          fetch GWQ-Browser-2.1.0-setup.exe \
+          build GWQ-Browser-2.1.0-setup.exe \
             https://aka.doubaocdn.com/s/GQ226UUUb0 \
             https://aka.doubaocdn.com/s/J7b9h8tWtB \
             https://aka.doubaocdn.com/s/Blysto5HCY \
             https://aka.doubaocdn.com/s/24tNgsylYI \
-            https://aka.doubaocdn.com/s/KGChVNTcaD
+            https://aka.doubaocdn.com/s/KGChVNTcaD &
 
-          fetch GWQ-Browser-2.1.0-linux-x64.tar.xz \
+          build GWQ-Browser-2.1.0-linux-x64.tar.xz \
             https://aka.doubaocdn.com/s/Zd1s5uE2QB \
             https://aka.doubaocdn.com/s/6mmgicVYmC \
             https://aka.doubaocdn.com/s/4kpgGWwj9j \
             https://aka.doubaocdn.com/s/0osvxzg8KG \
-            https://aka.doubaocdn.com/s/HKjzLn8Ph8
+            https://aka.doubaocdn.com/s/HKjzLn8Ph8 &
 
-          fetch GWQ-Browser-2.1.0-amd64.deb \
+          build GWQ-Browser-2.1.0-amd64.deb \
             https://aka.doubaocdn.com/s/S5hYR8cu4g \
             https://aka.doubaocdn.com/s/QUixqUFjbi \
             https://aka.doubaocdn.com/s/yYncxlU2eu \
             https://aka.doubaocdn.com/s/aeg0GpvDnh \
-            https://aka.doubaocdn.com/s/JVUIUJCPUH
+            https://aka.doubaocdn.com/s/JVUIUJCPUH &
 
-          fetch GWQ-Browser-2.1.0.apk \
-            https://aka.doubaocdn.com/s/PPnsHz4sHJ
+          build GWQ-Browser-2.1.0.apk \
+            https://aka.doubaocdn.com/s/PPnsHz4sHJ &
 
+          wait
+          ls -l GWQ-Browser-2.1.0-*
           sha256sum GWQ-Browser-2.1.0-setup.exe GWQ-Browser-2.1.0-linux-x64.tar.xz GWQ-Browser-2.1.0-amd64.deb GWQ-Browser-2.1.0.apk
 
       - name: 校验
