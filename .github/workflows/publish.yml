@@ -2,6 +2,10 @@ name: publish-assets
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - release-trigger.txt
 
 permissions:
   contents: write
