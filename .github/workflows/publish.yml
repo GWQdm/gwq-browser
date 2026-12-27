@@ -28,9 +28,15 @@ jobs:
         run: |
           set -euo pipefail
           get() {
-            curl -fsSL --retry 6 --retry-all-errors --retry-delay 3 \
-              --connect-timeout 15 --max-time 420 \
-              --speed-time 30 --speed-limit 8192 "$1" >> "$2"
+            for i in 1 2 3 4 5 6; do
+              tmp="$(mktemp)"
+              if curl -fsSL --connect-timeout 15 --max-time 420 \
+                   --speed-time 30 --speed-limit 8192 -o "$tmp" "$1"; then
+                cat "$tmp" >> "$2"; rm -f "$tmp"; return 0
+              fi
+              rm -f "$tmp"; sleep 3
+            done
+            echo "FAILED $1"; return 1
           }
           build() {
             out="$1"; shift
