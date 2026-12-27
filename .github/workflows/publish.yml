@@ -42,41 +42,55 @@ jobs:
             echo "OK $out $(stat -c%s "$out") bytes"
           }
 
-          build GWQ-Browser-2.1.1-setup.exe \
-            https://aka.doubaocdn.com/s/uTGaCAwdB1 \
-            https://aka.doubaocdn.com/s/SzKmMLkSKx \
-            https://aka.doubaocdn.com/s/5QosGiQGoz \
-            https://aka.doubaocdn.com/s/ZUY4rDYJjP \
-            https://aka.doubaocdn.com/s/P3qonSLxFV &
+          build GWQ-Browser-2.1.2-setup.exe \
+            https://aka.doubaocdn.com/s/EKB3tYwWBo \
+            https://aka.doubaocdn.com/s/TQ56KpMt12 \
+            https://aka.doubaocdn.com/s/nRjcUhmtW5 \
+            https://aka.doubaocdn.com/s/SlTQvbcNSM \
+            https://aka.doubaocdn.com/s/y3xDX6wmoT \
+            https://aka.doubaocdn.com/s/peLxnLYxei \
+            https://aka.doubaocdn.com/s/CMlpMYh9iu \
+            https://aka.doubaocdn.com/s/9g9KwPOfNe \
+            https://aka.doubaocdn.com/s/fwyruL7DnS &
 
-          build GWQ-Browser-2.1.1-linux-x64.tar.xz \
-            https://aka.doubaocdn.com/s/VliElaR617 \
-            https://aka.doubaocdn.com/s/5CUBJxCdCm \
-            https://aka.doubaocdn.com/s/9TFwxzMUCU \
-            https://aka.doubaocdn.com/s/HPVmExSZiV \
-            https://aka.doubaocdn.com/s/dwlUBxnSBb &
+          build GWQ-Browser-2.1.2-linux-x64.tar.xz \
+            https://aka.doubaocdn.com/s/7dqjYRuhnB \
+            https://aka.doubaocdn.com/s/QaMa27TvtP \
+            https://aka.doubaocdn.com/s/Qdfh2Zi3bM \
+            https://aka.doubaocdn.com/s/w6IQUboo4a \
+            https://aka.doubaocdn.com/s/X333LPtN04 \
+            https://aka.doubaocdn.com/s/ibGn5DDMXK \
+            https://aka.doubaocdn.com/s/KAZwRMxXT6 \
+            https://aka.doubaocdn.com/s/eIdIO4JbqB \
+            https://aka.doubaocdn.com/s/zMYLVDityp \
+            https://aka.doubaocdn.com/s/Jh3QZ2vkqv &
 
-          build GWQ-Browser-2.1.1-amd64.deb \
-            https://aka.doubaocdn.com/s/hsrOjJE8Hw \
-            https://aka.doubaocdn.com/s/3mIAuxKd2N \
-            https://aka.doubaocdn.com/s/VjNg6V1CgW \
-            https://aka.doubaocdn.com/s/qPLgeYoDsq \
-            https://aka.doubaocdn.com/s/vi3nH6RSdP &
+          build GWQ-Browser-2.1.2-amd64.deb \
+            https://aka.doubaocdn.com/s/D8h62VZgcp \
+            https://aka.doubaocdn.com/s/iBPQT0fxf1 \
+            https://aka.doubaocdn.com/s/SvYcKaIIZT \
+            https://aka.doubaocdn.com/s/H5VaSVPqPD \
+            https://aka.doubaocdn.com/s/OdmRXvj7q7 \
+            https://aka.doubaocdn.com/s/h9gRvNJH1c \
+            https://aka.doubaocdn.com/s/CVFawQRvVO \
+            https://aka.doubaocdn.com/s/bt4VhiiPex \
+            https://aka.doubaocdn.com/s/9gH2jDwwkr \
+            https://aka.doubaocdn.com/s/vhYKbZ2fDy &
 
-          build GWQ-Browser-2.1.1.apk \
-            https://aka.doubaocdn.com/s/fVsjUELjiX &
+          build GWQ-Browser-2.1.2.apk \
+            https://aka.doubaocdn.com/s/PBLVscDRWo &
 
           wait
-          ls -l GWQ-Browser-2.1.1-*
-          sha256sum GWQ-Browser-2.1.1-setup.exe GWQ-Browser-2.1.1-linux-x64.tar.xz GWQ-Browser-2.1.1-amd64.deb GWQ-Browser-2.1.1.apk
+          ls -l GWQ-Browser-2.1.2-*
+          sha256sum GWQ-Browser-2.1.2-setup.exe GWQ-Browser-2.1.2-linux-x64.tar.xz GWQ-Browser-2.1.2-amd64.deb GWQ-Browser-2.1.2.apk
 
       - name: 校验
         run: |
           cat > expected.txt <<'EOF'
-          d7cd4a937d016642e38bf992a4800148a16cfa6dbe849e1130b939871dc4ccf9  GWQ-Browser-2.1.1-setup.exe
-          4a284494b094b9c74c8e77064c619fd9742a47c3a82039bb57fe9b052902cf7a  GWQ-Browser-2.1.1-linux-x64.tar.xz
-          e2d2a18dfd636129c3cabcfc8475fa4d8693c1107d64772bbe89db4453c6652e  GWQ-Browser-2.1.1-amd64.deb
-          b0dd9ed5cfa9824152445722acd563db5493500a85babd004f954a3c63ac3b11  GWQ-Browser-2.1.1.apk
+          5f6c6e78d84640d5156aba88e3279101ea4307c7d25c14f50161426a80903a03  GWQ-Browser-2.1.2-setup.exe
+          5dbda26c55564bd43f3819454853f8951f1f527b42d247d634f93fa663a078d8  GWQ-Browser-2.1.2-linux-x64.tar.xz
+          8c18e9d112174995c851a8a24f4da3ebab6a785723ddceb4ea4d0a4d4a30c68d  GWQ-Browser-2.1.2-amd64.deb
+          dc422c178ee97f1d3b35de8388968e3a7b47b828eb11f7bca86f1eba7eb8e4ef  GWQ-Browser-2.1.2.apk
           EOF
           sha256sum -c expected.txt
 
@@ -84,12 +98,13 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release delete v2.1.1 --yes >/dev/null 2>&1 || true
-          gh release create v2.1.1 \
-            --title "GWQ 浏览器 2.1.1" \
-            --notes-file notes-2.1.1.md \
-            GWQ-Browser-2.1.1-setup.exe \
-            GWQ-Browser-2.1.1-linux-x64.tar.xz \
-            GWQ-Browser-2.1.1-amd64.deb \
-            GWQ-Browser-2.1.1.apk
-          gh release view v2.1.1
+          gh release delete v2.1.2 --yes >/dev/null 2>&1 || true
+          gh release create v2.1.2 \
+            --title "GWQ 浏览器 2.1.2" \
+            --notes-file notes-2.1.2.md \
+            GWQ-Browser-2.1.2-setup.exe \
+            GWQ-Browser-2.1.2-linux-x64.tar.xz \
+            GWQ-Browser-2.1.2-amd64.deb \
+            GWQ-Browser-2.1.2.apk
+          curl -fsS --retry 3 --max-time 60 "https://purge.jsdelivr.net/gh/GWQdm/gwq-browser@main/version.json" || true
+          gh release view v2.1.2
